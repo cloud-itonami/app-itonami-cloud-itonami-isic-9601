@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9601
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.garmentcareregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9601")
+  (:iri-base "https://itonami.cloud/ns/garment-care-registry#")
+
+  (class :garment-care-registry/GarmentIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-care-registry/DomainGovernedArtifact])
+    (:primary-key :garment-care-registry/entityId)
+    (:required [:garment-care-registry/entityId :garment-care-registry/garmentType :garment-care-registry/fabricMaterial :garment-care-registry/intakeTimestamp :garment-care-registry/conditionGrade :garment-care-registry/isFurProduct])
+    (:invariant "Every CleaningProcess must be linked to an active OperatorProfile with a valid SolventCertification before execution.")
+    (:meaning "governor"))
+
+  (class :garment-care-registry/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-care-registry/DomainGovernedArtifact])
+    (:primary-key :garment-care-registry/entityId)
+    (:required [:garment-care-registry/entityId :garment-care-registry/assessmentDate :garment-care-registry/complianceScore :garment-care-registry/violationCount :garment-care-registry/isCompliant :garment-care-registry/regulatoryBody])
+    (:invariant "A GarmentIntakeRecord cannot transition to a CleaningProcess until a RegulatoryAssessment confirms compliance.")
+    (:meaning "phase"))
+
+  (class :garment-care-registry/SolventCertification
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-care-registry/DomainGovernedArtifact])
+    (:primary-key :garment-care-registry/entityId)
+    (:required [:garment-care-registry/entityId :garment-care-registry/solventType :garment-care-registry/certificationExpiry :garment-care-registry/emissionLevel :garment-care-registry/isCertified :garment-care-registry/lastInspectionDate])
+    (:invariant "SolventCertification.emissionLevel must remain below the regulatory threshold and isCertified must be true for any process using perc or chl")
+    (:meaning "invariant"))
+
+  (class :garment-care-registry/CleaningProcess
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-care-registry/DomainGovernedArtifact])
+    (:primary-key :garment-care-registry/entityId)
+    (:required [:garment-care-registry/entityId :garment-care-registry/processMethod :garment-care-registry/durationMinutes :garment-care-registry/temperatureCelsius :garment-care-registry/startedAt :garment-care-registry/completedAt])
+    (:invariant "A GarmentReturnRecord cannot be created unless the linked CleaningProcess has completedAt set and qualityVerified is true.")
+    (:meaning "gate"))
+
+  (class :garment-care-registry/GarmentReturnRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-care-registry/DomainGovernedArtifact])
+    (:primary-key :garment-care-registry/entityId)
+    (:required [:garment-care-registry/entityId :garment-care-registry/returnTimestamp :garment-care-registry/qualityVerified :garment-care-registry/damageNotes :garment-care-registry/returnCondition])
+    (:invariant "Only OperatorProfiles with isActive=true may be linked to new CleaningProcess instances.")
+    (:meaning "registry"))
+
+  (class :garment-care-registry/OperatorProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:garment-care-registry/DomainGovernedArtifact])
+    (:primary-key :garment-care-registry/entityId)
+    (:required [:garment-care-registry/entityId :garment-care-registry/operatorName :garment-care-registry/licenseNumber :garment-care-registry/registrationDate :garment-care-registry/isActive :garment-care-registry/facilityCapacity])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registered operator or facility profile authorized to perform garment-care operations under ISIC 9601."))
+
+  (relation :garment-care-registry/intakeAssessedBy
+    (:from :garment-care-registry/GarmentIntakeRecord)
+    (:to :garment-care-registry/RegulatoryAssessment)
+    (:foreign-key :garment-care-registry/entityId))
+
+  (relation :garment-care-registry/processAppliedTo
+    (:from :garment-care-registry/CleaningProcess)
+    (:to :garment-care-registry/GarmentIntakeRecord)
+    (:foreign-key :garment-care-registry/entityId))
+
+  (relation :garment-care-registry/certificationCovers
+    (:from :garment-care-registry/SolventCertification)
+    (:to :garment-care-registry/OperatorProfile)
+    (:foreign-key :garment-care-registry/entityId))
+
+  (relation :garment-care-registry/returnFollowsProcess
+    (:from :garment-care-registry/GarmentReturnRecord)
+    (:to :garment-care-registry/CleaningProcess)
+    (:foreign-key :garment-care-registry/entityId))
+
+  (relation :garment-care-registry/operatorExecutes
+    (:from :garment-care-registry/OperatorProfile)
+    (:to :garment-care-registry/CleaningProcess)
+    (:foreign-key :garment-care-registry/entityId))
+
+  (action :garment-care-registry/register-garment-intake
+    (:target :garment-care-registry/GarmentIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new garment intake record when a garment is received for processing."))
+
+  (action :garment-care-registry/submit-regulatory-assessment
+    (:target :garment-care-registry/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "File a compliance assessment against ISIC 9601 standards for an operation."))
+
+  (action :garment-care-registry/renew-solvent-certification
+    (:target :garment-care-registry/SolventCertification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Renew or reissue a solvent-handling certification before expiry."))
+
+  (action :garment-care-registry/execute-cleaning-process
+    (:target :garment-care-registry/CleaningProcess)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate and track a cleaning or dry-cleaning process for a garment."))
+
+  (action :garment-care-registry/record-garment-return
+    (:target :garment-care-registry/GarmentReturnRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log the return of a cleaned garment with quality verification."))
+
+  (action :garment-care-registry/deactivate-operator-profile
+    (:target :garment-care-registry/OperatorProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an operator profile as inactive due to license revocation or voluntary withdrawal."))
+
+)

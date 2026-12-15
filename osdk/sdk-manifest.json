@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-960-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9601",
+  "ontologySha256": "34535a6a908bd587d0bc46dbc5e56bda4c1241ec995788b546d85eb47a13524d",
+  "ontologyMetadataSha256": "cd8f039ed7878674d5959c453b313ce74a5831d5eeb22ecd54d0597b488b5f0b",
+  "sdkTreeSha256": "db548a4b7bee432caedef924f576567d996a5169af28936a2464be308596f940",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "a734cef66122557bc669269f8c7e17ed53b799d33a79cca8b5af4fb278315115"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "28bac9631de41b53fd0b04fdcc8cae9b85678689fe1eb43f17d950c371ec5c2e"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "27ec4214a55fdd831c632a595c04a430e912527c044f27a61254857a9c1241b5"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateOperatorProfile.ts",
+      "sha256": "77e1ae713f64ff207694d14f8ed0ad4b027ab9ebd0af04af6b6458a5395871af"
+    },
+    {
+      "path": "sdk/ontology/actions/executeCleaningProcess.ts",
+      "sha256": "5cf6eb86edb498e874dd4f5f75faec3e22ec20746a7490173ba57272f9ae9bf3"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGarmentReturn.ts",
+      "sha256": "e0547f84b850edfe5b27d7662b7c8201595641e3eb28e376338a2ee1c136fb75"
+    },
+    {
+      "path": "sdk/ontology/actions/registerGarmentIntake.ts",
+      "sha256": "d479b53397ab1c9df2fc94f4217580a11ce1f7a7dbcfb056cf01613400aeec26"
+    },
+    {
+      "path": "sdk/ontology/actions/renewSolventCertification.ts",
+      "sha256": "8b956bc590b3f6b01fcd5562d12f6c7a54102d5b642a918393d7e257ef36d26c"
+    },
+    {
+      "path": "sdk/ontology/actions/submitRegulatoryAssessment.ts",
+      "sha256": "ff9bfe9e48e16498d9a29923208a285ef3ef19bdd7adb358a536e30070a2e311"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c269dcedf045982a66fe677192ea9d75acbfcf4342ecc7ee0ff7f42ac7d22c0b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "a46d282d8791a6c93394e6e6238fd595e83deadf0b00c7be8510c5751abc62d3"
+    },
+    {
+      "path": "sdk/ontology/objects/CleaningProcess.ts",
+      "sha256": "31421d20fd32dc96728512b82780baa9a6addf9e076e49b1ee6385e0b9142985"
+    },
+    {
+      "path": "sdk/ontology/objects/GarmentIntakeRecord.ts",
+      "sha256": "9bf0d0b035044b9a45208db49562d410cd7cc920fdcb76263c48808ce860a25d"
+    },
+    {
+      "path": "sdk/ontology/objects/GarmentReturnRecord.ts",
+      "sha256": "92c90633e75f56b9174a7bd68b009673631ece6e4eba9a0146b300c3bc33111b"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorProfile.ts",
+      "sha256": "22af61027a02f8a88a45dc4f66089ed825474010fedb297bbc8c11038e88a265"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "ad3a571568f8c6cc736df56f8e353fcb836b06aea9e30edfcaad35e046601d43"
+    },
+    {
+      "path": "sdk/ontology/objects/SolventCertification.ts",
+      "sha256": "deb9869fea45283d16290671d2df869a1710536f049903b449e3edcc1244ef8b"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
