@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GarmentIntakeRecord } from './GarmentIntakeRecord.js';
+import type { Isic9601SchemeEntry } from './Isic9601SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryAssessment {
+export namespace Isic9601Receipt {
   export type PropertyKeys =
-    | 'assessmentDate'
-    | 'complianceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'regulatoryBody'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'violationCount';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly intakeRecords: $SingleLinkAccessor<GarmentIntakeRecord>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9601SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ComplianceScore'
-     */
-    readonly complianceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +58,6 @@ export namespace RegulatoryAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -80,15 +70,39 @@ export namespace RegulatoryAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulatoryBody'
+     *   display name: 'ReceiptId'
      */
-    readonly regulatoryBody: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -104,41 +118,41 @@ export namespace RegulatoryAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'ViolationCount'
+     *   display name: 'VerifiedAt'
      */
-    readonly violationCount: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryAssessment, RegulatoryAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9601Receipt, Isic9601Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAssessment.Props = keyof RegulatoryAssessment.Props,
-  > = $Osdk.Instance<RegulatoryAssessment, OPTIONS, K>;
+    K extends keyof Isic9601Receipt.Props = keyof Isic9601Receipt.Props,
+  > = $Osdk.Instance<Isic9601Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryAssessment.Props = keyof RegulatoryAssessment.Props,
+    K extends keyof Isic9601Receipt.Props = keyof Isic9601Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryAssessment extends $ObjectTypeDefinition {
+export interface Isic9601Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryAssessment';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9601Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryAssessment.ObjectSet;
-    props: RegulatoryAssessment.Props;
-    linksType: RegulatoryAssessment.Links;
-    strictProps: RegulatoryAssessment.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegulatoryAssessment';
-    description: 'A compliance evaluation against ISIC 9601 and local environmental/health regulations for a given garment-care operation.';
-    displayName: 'Regulatory Assessment';
+    objectSet: Isic9601Receipt.ObjectSet;
+    props: Isic9601Receipt.Props;
+    linksType: Isic9601Receipt.Links;
+    strictProps: Isic9601Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9601Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9601.';
+    displayName: 'ISIC-9601 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,24 @@ export interface RegulatoryAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      intakeRecords: $ObjectMetadata.Link<GarmentIntakeRecord, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9601SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentDate'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ComplianceScore'
-       */
-      complianceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,12 +193,6 @@ export interface RegulatoryAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -203,15 +205,39 @@ export interface RegulatoryAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'OntologyVerificationState'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulatoryBody'
+       *   display name: 'ReceiptId'
        */
-      regulatoryBody: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,25 +253,25 @@ export interface RegulatoryAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViolationCount'
+       *   display name: 'VerifiedAt'
        */
-      violationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryAssessment';
+    rid: 'ri.Isic9601Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryAssessment = {
+export const Isic9601Receipt = {
   type: 'object',
-  apiName: 'RegulatoryAssessment',
+  apiName: 'Isic9601Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryAssessment',
+    rid: 'ri.Isic9601Receipt',
   },
-} satisfies RegulatoryAssessment & { internalDoNotUseMetadata: { rid: string } } as RegulatoryAssessment;
+} satisfies Isic9601Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9601Receipt;
